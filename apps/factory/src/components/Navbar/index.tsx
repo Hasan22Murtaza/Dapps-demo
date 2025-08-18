@@ -186,7 +186,9 @@ export const Navbar = () => {
                 ))}
 
                 <div className="pt-4 border-t border-gray-200">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-white">
+                  <Button
+                    variant="default"
+                  >
                     Connect Wallet
                   </Button>
                 </div>
