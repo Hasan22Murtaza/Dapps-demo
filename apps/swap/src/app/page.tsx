@@ -1,6 +1,8 @@
 import FeaturedTokens from "@/components/FeaturedTokens";
 import HeroSection from "@/components/Hero";
+import LaunchToken from "@/components/LaunchToken";
 import { Navbar } from "@/components/Navbar";
+import FAQSection from "@/components/FAQ";
 
 export default function Home() {
   return (
@@ -10,6 +12,8 @@ export default function Home() {
       </div>
       <HeroSection />
       <FeaturedTokens />
+      <LaunchToken />
+      <FAQSection />
     </div>
   );
 }
