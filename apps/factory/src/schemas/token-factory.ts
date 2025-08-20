@@ -21,11 +21,22 @@ export const tokenFactorySchema = z.object({
   raiseOnLaunchpad: z.boolean(),
   // Optional configurations
   taxTransactionEnabled: z.boolean(),
+  // Tax configuration fields
+  buyTaxPercentage: z.string().optional(),
+  sellTaxPercentage: z.string().optional(),
+  transferTaxPercentage: z.string().optional(),
+  taxWallets: z.array(z.object({
+    address: z.string(),
+    selectedTypes: z.array(z.enum(["buy", "sell", "transfer"]))
+  })).optional(),
+  // Ownership configurations
   revokeOwnership: z.boolean(),
+  revokeFreeze: z.boolean(),
   revokeMint: z.boolean(),
   transferOwnershipAddress: z.string(),
   blacklistAddresses: z.boolean(),
   freezeUnfreeze: z.boolean(),
+  liquidityLockProof: z.string().optional(),
 });
 
 export type TokenFactoryFormData = z.infer<typeof tokenFactorySchema>;
