@@ -210,7 +210,7 @@ const Launchpad = () => {
             </div>
 
             {/* Status Buttons Row */}
-            <div className="flex gap-1 justify-center bg-gray-100 rounded-md px-1 py-1 w-fit">
+            <div className="flex gap-1 justify-center bg-gray-100 lg:hidden rounded-md px-1 py-1 w-fit">
               <Button className="bg-white text-black border border-gray-200 hover:bg-gray-100 px-3 py-2 rounded-md">
                 Live (0)
               </Button>
