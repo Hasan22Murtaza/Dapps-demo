@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -7,6 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { MoreHorizontal, ChevronRight, Clock, CheckCircle, XCircle, AlertCircle, TrendingUp, ExternalLink } from 'lucide-react'
 
 const LaunchpadManager = () => {
+  const router = useRouter()
   const [activeTab, setActiveTab] = useState('raise')
 
   // Sample IDO data based on the Figma design
@@ -164,6 +166,29 @@ const LaunchpadManager = () => {
         </button>
       </div>
 
+      {/* Test Navigation Button */}
+      <div className="mb-4 space-y-2">
+        <Button 
+          onClick={() => {
+            console.log('Test navigation to launchpad/1')
+            router.push('/launchpad/1')
+          }}
+          variant="outline"
+        >
+          Test Navigation to Launchpad ID 1
+        </Button>
+        <Button 
+          onClick={() => {
+            console.log('Force navigation to launchpad/1')
+            window.location.href = '/launchpad/1'
+          }}
+          variant="outline"
+          className="ml-2"
+        >
+          Force Navigation (window.location)
+        </Button>
+      </div>
+
       {/* IDO Table */}
       <Card>
         <CardContent className="p-0">
@@ -182,10 +207,19 @@ const LaunchpadManager = () => {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {idoData.map((ido, index) => (
-                <TableRow key={ido.id} className="border-b">
-                  <TableCell className="font-medium text-gray-900">{ido.id}</TableCell>
-                  <TableCell>
+              {idoData.map((ido) => (
+                <TableRow 
+                  key={ido.id} 
+                  className="border-b hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => {
+                    console.log('Navigating to launchpad:', ido.id)
+                    console.log('Current URL before navigation:', window.location.href)
+                    router.push(`/launchpad/${ido.id}`)
+                    console.log('Navigation command sent to router')
+                  }}
+                >
+                  <TableCell className="font-medium text-gray-900 cursor-pointer">{ido.id}</TableCell>
+                  <TableCell className="cursor-pointer">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 bg-green-100 rounded flex items-center justify-center">
                         <span className="text-lg">{ido.icon}</span>
@@ -193,35 +227,40 @@ const LaunchpadManager = () => {
                       <span className="font-medium text-gray-900">{ido.token}</span>
                     </div>
                   </TableCell>
-                  <TableCell className="text-gray-600">{ido.totalAllocation}</TableCell>
-                  <TableCell className="text-gray-600">{ido.softCap}</TableCell>
-                  <TableCell className="text-gray-600">{ido.hardCap}</TableCell>
-                  <TableCell className="text-gray-600 text-sm">{ido.duration}</TableCell>
-                  <TableCell>
+                  <TableCell className="text-gray-600 cursor-pointer">{ido.totalAllocation}</TableCell>
+                  <TableCell className="text-gray-600 cursor-pointer">{ido.softCap}</TableCell>
+                  <TableCell className="text-gray-600 cursor-pointer">{ido.hardCap}</TableCell>
+                  <TableCell className="text-gray-600 text-sm cursor-pointer">{ido.duration}</TableCell>
+                  <TableCell className="cursor-pointer">
                     <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(ido.status)}`}>
                       {getStatusIcon(ido.status)}
                       {ido.status}
                     </div>
                   </TableCell>
-                  <TableCell className="text-gray-600">{ido.participants}</TableCell>
+                  <TableCell className="text-gray-600 cursor-pointer">{ido.participants}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                        <Button 
+                          variant="ghost" 
+                          size="sm" 
+                          className="h-8 w-8 p-0"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <span className="sr-only">Open menu</span>
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={(e) => e.stopPropagation()}>
                           <ExternalLink className="mr-2 h-4 w-4" />
                           View Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={(e) => e.stopPropagation()}>
                           <span className="mr-2">✏️</span>
                           Edit IDO
                         </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={(e) => e.stopPropagation()}>
                           <span className="mr-2">📊</span>
                           View Analytics
                         </DropdownMenuItem>
