@@ -4,8 +4,7 @@ import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Progress } from '@/components/ui/progress'
-import { ExternalLink, Copy, CheckCircle, XCircle, Globe, MessageCircle, FileText, User, Coins } from 'lucide-react'
+import { Copy } from 'lucide-react'
 import { toast } from 'sonner'
 import WithdrawModal from '@/components/WithdrawModal'
 
@@ -51,12 +50,8 @@ interface LaunchpadDetailsClientProps {
 
 const LaunchpadDetailsClient = ({ launchpadData }: LaunchpadDetailsClientProps) => {
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false)
-  const [hasWithdrawn, setHasWithdrawn] = useState(false)
-  const [withdrawnAmount, setWithdrawnAmount] = useState(0)
 
   const handleWithdraw = (amount: number) => {
-    setWithdrawnAmount(amount)
-    setHasWithdrawn(true)
     setIsWithdrawModalOpen(false)
     toast.success('Withdrawal Successful', {
       description: `Successfully withdrawn ${amount.toLocaleString()} USDT to your wallet.`
@@ -68,84 +63,69 @@ const LaunchpadDetailsClient = ({ launchpadData }: LaunchpadDetailsClientProps) 
     toast.success('Copied to clipboard')
   }
 
-  const progressPercentage = (launchpadData.sale.raised / 100000) * 100
-
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto px-4 py-6">
-        {/* Breadcrumbs */}
+        {/* Page Header */}
         <div className="mb-6">
-          <nav className="flex" aria-label="Breadcrumb">
-            <ol className="inline-flex items-center space-x-1 md:space-x-3">
-              <li className="inline-flex items-center">
-                <a href="#" className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600">
-                  Launchpad
-                </a>
-              </li>
-              <li>
-                <div className="flex items-center">
-                  <span className="mx-2 text-gray-400">/</span>
-                  <span className="text-sm font-medium text-gray-500">Token Details</span>
-                </div>
-              </li>
-            </ol>
-          </nav>
+          <h1 className="text-2xl font-bold text-gray-900">Project Configuration - RaiseLaunch</h1>
+          <p className="text-sm text-gray-600 mt-2">🚀 This is the LAUNCHPAD details page for ID: {launchpadData.id}</p>
+        </div>
+
+        {/* Internal Navigation Bar */}
+        <div className="mb-6">
+          <div className="flex items-center justify-between bg-white p-4 rounded-lg shadow-sm">
+            <div className="flex space-x-6">
+              <a href="#" className="text-gray-600 hover:text-gray-900 text-sm font-medium">Dashboard</a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 text-sm font-medium">Swap</a>
+              <a href="#" className="text-orange-600 font-medium text-sm border-b-2 border-orange-600 pb-1">Launchpad</a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 text-sm font-medium">Referrals</a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 text-sm font-medium">Help</a>
+            </div>
+            <div className="flex items-center gap-3">
+              <button className="text-gray-600 hover:text-gray-900">
+                <span className="sr-only">Notifications</span>
+                <div className="w-5 h-5 bg-gray-300 rounded-full"></div>
+              </button>
+              <button className="text-gray-600 hover:text-gray-900">
+                <span className="sr-only">Settings</span>
+                <div className="w-5 h-5 bg-gray-300 rounded-full"></div>
+              </button>
+              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-xs text-gray-600">
+                0x28...277
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Token Details Card */}
+            {/* Token Identification Card */}
             <Card>
-              <CardHeader>
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                      <span className="text-2xl">{launchpadData.token.icon}</span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h1 className="text-xl font-bold text-gray-900">
-                          {launchpadData.token.name} ({launchpadData.token.symbol})
-                        </h1>
-                        <div className="flex items-center gap-2">
-                          <Badge variant="destructive" className="text-xs">
-                            <XCircle className="w-3 h-3 mr-1" />
-                            Ended
-                          </Badge>
-                          <Badge variant="default" className="text-xs bg-green-100 text-green-800">
-                            <CheckCircle className="w-3 h-3 mr-1" />
-                            Verified
-                          </Badge>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm text-gray-600 mt-1">
-                        <span>{launchpadData.token.creator}</span>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-6 w-6 p-0"
-                          onClick={() => copyToClipboard(launchpadData.token.creator)}
-                        >
-                          <Copy className="w-3 h-3" />
-                        </Button>
-                      </div>
-                    </div>
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <span className="text-2xl">{launchpadData.token.icon}</span>
                   </div>
-                  <div className="text-right">
-                    <div className="text-sm text-gray-600">Token Price</div>
-                    <div className="text-lg font-bold text-gray-900">{launchpadData.token.price}</div>
+                  <div>
+                    <h1 className="text-xl font-bold text-gray-900">
+                      {launchpadData.token.name} ({launchpadData.token.symbol})
+                    </h1>
+                    <div className="text-sm text-gray-600">{launchpadData.token.website}</div>
+                  </div>
+                  <div className="ml-auto flex items-center gap-2">
+                    <span className="text-sm text-gray-600">{launchpadData.token.symbol}</span>
+                    <Badge className="bg-green-100 text-green-800 text-xs">Live</Badge>
+                    <span className="text-sm text-gray-600 font-mono">{launchpadData.token.creator}</span>
                   </div>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Description</h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {launchpadData.token.description}
-                    </p>
-                  </div>
+                
+                <div className="mb-6">
+                  <h3 className="font-semibold text-gray-900 mb-2">Description</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    {launchpadData.token.description}
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -173,52 +153,62 @@ const LaunchpadDetailsClient = ({ launchpadData }: LaunchpadDetailsClientProps) 
                     <div className="text-sm text-gray-600">Hard Cap</div>
                     <div className="font-medium text-gray-900">{launchpadData.sale.hardCap}</div>
                   </div>
+                  <div>
+                    <div className="text-sm text-gray-600">Total Tokens</div>
+                    <div className="font-medium text-gray-900">{launchpadData.sale.totalAllocation}</div>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-600">Percentage Sold</div>
+                    <div className="font-medium text-gray-900">90%</div>
+                  </div>
                 </div>
                 
                 <div className="mb-4">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm text-gray-600">Progress</span>
-                    <span className="text-sm font-medium text-gray-900">
-                      {launchpadData.sale.raised.toLocaleString()} / 100,000 USDT
-                    </span>
+                    <span className="text-sm font-medium text-gray-900">90%</span>
                   </div>
-                  <Progress value={progressPercentage} className="h-2" />
-                  <div className="text-right mt-1">
-                    <span className="text-sm text-gray-600">{progressPercentage.toFixed(0)}%</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-4">
-                  <div>
-                    <div className="text-sm text-gray-600">Raised (USDT)</div>
-                    <div className="font-medium text-gray-900">${launchpadData.sale.raised.toLocaleString()}</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-600">Total Allocation</div>
-                    <div className="font-medium text-gray-900">{launchpadData.sale.totalAllocation}</div>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-600">Participants</div>
-                    <div className="font-medium text-gray-900">{launchpadData.sale.participants}</div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-orange-500 h-2 rounded-full" style={{ width: '90%' }}></div>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Claims and Distribution Card */}
+            {/* Token Allocation Card */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg font-semibold text-gray-900">Claims and Distribution</CardTitle>
+                <CardTitle className="text-lg font-semibold text-gray-900">Token Allocation</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <div className="text-sm text-gray-600">Tokens Claimed</div>
-                    <div className="font-medium text-gray-900">{launchpadData.sale.tokensClaimed}</div>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Public Sale</span>
+                    <div className="text-right">
+                      <div className="font-medium text-gray-900">5,000,000 HVT</div>
+                      <div className="text-sm text-gray-600">50%</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-sm text-gray-600">Tokens Unclaimed</div>
-                    <div className="font-medium text-gray-900">{launchpadData.sale.tokensUnclaimed}</div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Team</span>
+                    <div className="text-right">
+                      <div className="font-medium text-gray-900">3,000,000 HVT</div>
+                      <div className="text-sm text-gray-600">30%</div>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Marketing</span>
+                    <div className="text-right">
+                      <div className="font-medium text-gray-900">1,000,000 HVT</div>
+                      <div className="text-sm text-gray-600">10%</div>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Advisors</span>
+                    <div className="text-right">
+                      <div className="font-medium text-gray-900">1,000,000 HVT</div>
+                      <div className="text-sm text-gray-600">10%</div>
+                    </div>
                   </div>
                 </div>
               </CardContent>
@@ -230,44 +220,27 @@ const LaunchpadDetailsClient = ({ launchpadData }: LaunchpadDetailsClientProps) 
                 <CardTitle className="text-lg font-semibold text-gray-900">Summary</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <div className="text-sm text-gray-600">Raised</div>
-                    <div className="font-medium text-gray-900">${launchpadData.summary.raised.toLocaleString()}</div>
+                <div className="grid grid-cols-3 gap-4 mb-6">
+                  <div className="bg-gray-50 p-4 rounded-lg text-center">
+                    <div className="text-sm text-gray-600">Total Raised</div>
+                    <div className="font-medium text-gray-900">10,000 USDT</div>
                   </div>
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <div className="text-sm text-gray-600">5% Platform Fee</div>
-                    <div className="font-medium text-gray-900">${launchpadData.summary.platformFee.toLocaleString()}</div>
+                  <div className="bg-gray-50 p-4 rounded-lg text-center">
+                    <div className="text-sm text-gray-600">Soft Cap</div>
+                    <div className="font-medium text-gray-900">5,000 USDT</div>
                   </div>
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <div className="text-sm text-gray-600">
-                      {hasWithdrawn ? 'Withdrawn' : 'Available to Withdraw'}
-                    </div>
-                    <div className="font-medium text-gray-900">
-                      {hasWithdrawn 
-                        ? `$${withdrawnAmount.toLocaleString()}` 
-                        : `$${launchpadData.summary.availableToWithdraw.toLocaleString()}`
-                      }
-                    </div>
+                  <div className="bg-gray-50 p-4 rounded-lg text-center">
+                    <div className="text-sm text-gray-600">Available to Distribute</div>
+                    <div className="font-medium text-gray-900">20,000 USDT</div>
                   </div>
-                  {hasWithdrawn && (
-                    <div className="bg-gray-50 p-4 rounded-lg">
-                      <div className="text-sm text-gray-600">Available to Withdraw</div>
-                      <div className="font-medium text-gray-900">
-                        ${(launchpadData.summary.availableToWithdraw - withdrawnAmount).toLocaleString()}
-                      </div>
-                    </div>
-                  )}
                 </div>
                 
-                {!hasWithdrawn && (
-                  <Button 
-                    className="w-full bg-orange-500 hover:bg-orange-600 text-white"
-                    onClick={() => setIsWithdrawModalOpen(true)}
-                  >
-                    Withdraw (${launchpadData.summary.availableToWithdraw.toLocaleString()})
-                  </Button>
-                )}
+                <Button 
+                  className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                  onClick={() => setIsWithdrawModalOpen(true)}
+                >
+                  Withdraw 1000 USDT
+                </Button>
               </CardContent>
             </Card>
           </div>
@@ -280,86 +253,75 @@ const LaunchpadDetailsClient = ({ launchpadData }: LaunchpadDetailsClientProps) 
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <Globe className="w-4 h-4 text-gray-500" />
-                    <span className="text-sm text-gray-900">{launchpadData.token.website}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Status</span>
+                    <span className="text-sm text-green-600 font-medium">Active</span>
                   </div>
                   
-                  <div className="flex items-center gap-3">
-                    <MessageCircle className="w-4 h-4 text-gray-500" />
-                    <div className="flex gap-2">
-                      {launchpadData.token.socials.map((social: string, index: number) => (
-                        <span key={index} className="text-sm text-gray-900">{social}</span>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-3">
-                    <FileText className="w-4 h-4 text-gray-500" />
-                    <span className="text-sm text-gray-900">Whitepaper</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3">
-                    <Coins className="w-4 h-4 text-gray-500" />
-                    <span className="text-sm text-gray-900">{launchpadData.token.tokenAddress}</span>
-                  </div>
-                  
-                  <div className="flex items-center gap-3">
-                    <User className="w-4 h-4 text-gray-500" />
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-900">{launchpadData.token.creator}</span>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 w-6 p-0"
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Token Address</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-sm text-gray-700 font-mono">{launchpadData.token.creator}</span>
+                      <button 
+                        className="text-gray-400 hover:text-gray-600"
                         onClick={() => copyToClipboard(launchpadData.token.creator)}
                       >
                         <Copy className="w-3 h-3" />
-                      </Button>
+                      </button>
                     </div>
                   </div>
                   
-                  <div className="pt-4 border-t">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <div className="text-sm text-gray-600">Name</div>
-                        <div className="font-medium text-gray-900">{launchpadData.token.name}</div>
-                      </div>
-                      <div>
-                        <div className="text-sm text-gray-600">Symbol</div>
-                        <div className="font-medium text-gray-900">{launchpadData.token.symbol}</div>
-                      </div>
-                      <div>
-                        <div className="text-sm text-gray-600">Supply</div>
-                        <div className="font-medium text-gray-900">{launchpadData.token.supply}</div>
-                      </div>
-                      <div>
-                        <div className="text-sm text-gray-600">Token Sale Amount</div>
-                        <div className="font-medium text-gray-900">{launchpadData.token.tokenSaleAmount}</div>
-                      </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Creator</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-sm text-gray-700 font-mono">{launchpadData.token.creator}</span>
+                      <button 
+                        className="text-gray-400 hover:text-gray-600"
+                        onClick={() => copyToClipboard(launchpadData.token.creator)}
+                      >
+                        <Copy className="w-3 h-3" />
+                      </button>
                     </div>
                   </div>
                   
-                  <div className="pt-4 border-t space-y-3">
-                    <div>
-                      <div className="text-sm text-gray-600">Price per token</div>
-                      <div className="font-medium text-gray-900">{launchpadData.token.pricePerToken}</div>
-                    </div>
-                    <div>
-                      <div className="text-sm text-gray-600">Listing on</div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-medium text-orange-600">{launchpadData.token.listingOn}</span>
-                        <ExternalLink className="w-4 h-4 text-orange-600" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-sm text-gray-600">Network</div>
-                      <div className="font-medium text-gray-900">{launchpadData.token.network}</div>
-                    </div>
-                    <div>
-                      <div className="text-sm text-gray-600">Accepted Currency</div>
-                      <div className="font-medium text-gray-900">{launchpadData.token.acceptedCurrency}</div>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Name</span>
+                    <span className="text-sm text-gray-900 font-medium">{launchpadData.token.name}</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Symbol</span>
+                    <span className="text-sm text-gray-900 font-medium">{launchpadData.token.symbol}</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Supply</span>
+                    <span className="text-sm text-gray-900 font-medium">{launchpadData.token.supply}</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Total Sale Tokens</span>
+                    <span className="text-sm text-gray-900 font-medium">{launchpadData.sale.totalAllocation}</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Price per token</span>
+                    <span className="text-sm text-gray-900 font-medium">{launchpadData.token.pricePerToken}</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Listing on</span>
+                    <span className="text-sm text-orange-600 font-medium">{launchpadData.token.listingOn}</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Required KYC</span>
+                    <span className="text-sm text-gray-900 font-medium">False</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Restricted countries</span>
+                    <span className="text-sm text-gray-900 font-medium">None</span>
                   </div>
                 </div>
               </CardContent>
