@@ -11,7 +11,7 @@ const HeroSection = () => {
             no code, no hassle
           </h1>
           <p className="text-base px-1 lg:px-0 lg:text-xl text-gray-600 lg:mb-12 mb-8 max-w-3xl mx-auto">
-            Deploy on Keeta, Solana, Base, BSC, or Ethereum with chain-native
+            Deploy on Keeta, Solana, Base, BSC, or <br /> Ethereum with chain-native
             options
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
